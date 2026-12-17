@@ -1,0 +1,7 @@
+# keep unredacted originals out of git
+screenshots/_unblurred/
+*.pem
+*.key
+.env
+Thumbs.db
+.DS_Store

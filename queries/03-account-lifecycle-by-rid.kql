@@ -1,0 +1,9 @@
+// Track accounts by RID, not by name: the same username can be reused.
+// 4720 = created, 4726 = deleted, 4732 (Administrators) = added to local admins.
+SecurityEvent
+| where TimeGenerated > ago(45d)
+| where EventID in (4720, 4726) or (EventID == 4732 and TargetUserName == "Administrators")
+| extend Sid = iff(EventID == 4732, MemberSid, TargetSid)
+| extend RID = extract(@"-(\d+)$", 1, Sid)
+| project TimeGenerated, EventID, TargetUserName, RID
+| order by TimeGenerated asc

@@ -1,0 +1,6 @@
+// End-to-end pipeline test: my own RDP login (4624, LogonType 10) must appear.
+// Blur IpAddress before publishing a screenshot of this result.
+SecurityEvent
+| where TimeGenerated > ago(1h)
+| where EventID == 4624 and LogonType == 10
+| project TimeGenerated, Account, IpAddress, LogonType

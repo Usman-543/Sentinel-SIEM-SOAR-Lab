@@ -1,0 +1,6 @@
+// Log health: is data arriving from all three sources?
+// LastSeen_PKT is already shifted +5h (the portal still labels the column UTC).
+union withsource=TableName SecurityEvent, AzureActivity, Heartbeat
+| where TimeGenerated > ago(1d)
+| summarize Events=count(), LastSeen=max(TimeGenerated) by TableName
+| extend LastSeen_PKT = LastSeen + 5h

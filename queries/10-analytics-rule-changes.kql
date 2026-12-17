@@ -1,0 +1,6 @@
+// When were analytics rules created or edited? Compare with the "Last modified" column in Analytics.
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue has "SecurityInsights/alertRules/write" and ActivityStatusValue == "Success"
+| project TimeGenerated, OperationNameValue, Resource
+| order by TimeGenerated asc

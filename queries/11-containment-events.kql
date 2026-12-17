@@ -1,0 +1,8 @@
+// Containment confirmation by RID: 4725 disabled, 4733 removed from a group, 4726 deleted.
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID in (4725, 4726, 4733)
+| extend RID = extract(@"-(\d+)$", 1, iff(EventID == 4733, MemberSid, TargetSid))
+| where RID in ("1006", "1008")
+| project TimeGenerated, EventID, TargetUserName, RID, SubjectUserName
+| order by TimeGenerated asc

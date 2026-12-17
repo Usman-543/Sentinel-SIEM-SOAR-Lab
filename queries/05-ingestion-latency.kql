@@ -1,0 +1,8 @@
+// How long did events take to reach the workspace? (ingestion_time - TimeGenerated)
+// Per day summary:
+SecurityEvent
+| where TimeGenerated > ago(30d)
+| where EventID in (4720, 4732)
+| extend IngestDelayMin = datetime_diff('second', ingestion_time(), TimeGenerated) / 60.0
+| summarize Events=count(), AvgDelayMin=round(avg(IngestDelayMin), 1), MaxDelayMin=round(max(IngestDelayMin), 1) by Day=bin(TimeGenerated, 1d)
+| order by Day asc

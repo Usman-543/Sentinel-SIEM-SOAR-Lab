@@ -1,0 +1,243 @@
+{
+    "properties": {
+        "provisioningState": "Succeeded",
+        "createdTime": "2026-11-22T05:59:23.9158249Z",
+        "changedTime": "2026-11-23T10:11:45.0449428Z",
+        "state": "Enabled",
+        "version": "08584061781804506698",
+        "accessEndpoint": "https://prod-21.centralindia.logic.azure.com:443/workflows/13b00beaeeac440ea7bf3a0a7a98b1ef",
+        "definition": {
+            "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+            "contentVersion": "1.0.0.0",
+            "parameters": {
+                "$connections": {
+                    "defaultValue": {},
+                    "type": "Object"
+                }
+            },
+            "triggers": {
+                "Microsoft_Sentinel_incident": {
+                    "type": "ApiConnectionWebhook",
+                    "inputs": {
+                        "host": {
+                            "connection": {
+                                "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                            }
+                        },
+                        "body": {
+                            "callback_url": "@{listCallbackUrl()}"
+                        },
+                        "path": "/incident-creation"
+                    }
+                }
+            },
+            "actions": {
+                "Entities_-_Get_Hosts": {
+                    "runAfter": {},
+                    "type": "ApiConnection",
+                    "inputs": {
+                        "host": {
+                            "connection": {
+                                "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                            }
+                        },
+                        "method": "post",
+                        "body": "@triggerBody()?['object']?['properties']?['relatedEntities']",
+                        "path": "/entities/host"
+                    }
+                },
+                "Entities_-_Get_Accounts": {
+                    "runAfter": {
+                        "Entities_-_Get_Hosts": [
+                            "Succeeded"
+                        ]
+                    },
+                    "type": "ApiConnection",
+                    "inputs": {
+                        "host": {
+                            "connection": {
+                                "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                            }
+                        },
+                        "method": "post",
+                        "body": "@triggerBody()?['object']?['properties']?['relatedEntities']",
+                        "path": "/entities/account"
+                    }
+                },
+                "For_each": {
+                    "foreach": "@body('Entities_-_Get_Hosts')?['Hosts']",
+                    "actions": {
+                        "For_each_1": {
+                            "foreach": "@body('Entities_-_Get_Accounts')?['Accounts']",
+                            "actions": {
+                                "Add_comment_to_incident_(V3)": {
+                                    "type": "ApiConnection",
+                                    "inputs": {
+                                        "host": {
+                                            "connection": {
+                                                "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                                            }
+                                        },
+                                        "method": "post",
+                                        "body": {
+                                            "incidentArmId": "@triggerBody()?['object']?['id']",
+                                            "message": "<p class=\"editor-paragraph\">Automated triage:@{triggerBody()?['object']?['properties']?['title']}| Severity:@{triggerBody()?['object']?['properties']?['severity']}| Entities: Host:@{items('For_each')?['HostName']} | Account: @{items('For_each_1')?['Name']}</p>"
+                                        },
+                                        "path": "/Incidents/Comment"
+                                    }
+                                }
+                            },
+                            "type": "Foreach"
+                        }
+                    },
+                    "runAfter": {
+                        "Entities_-_Get_Accounts": [
+                            "Succeeded"
+                        ]
+                    },
+                    "type": "Foreach"
+                }
+            },
+            "outputs": {}
+        },
+        "parameters": {
+            "$connections": {
+                "value": {
+                    "azuresentinel": {
+                        "id": "/subscriptions/REDACTED-SUBSCRIPTION-ID/providers/Microsoft.Web/locations/centralindia/managedApis/azuresentinel",
+                        "connectionId": "/subscriptions/REDACTED-SUBSCRIPTION-ID/resourceGroups/rg-sentinel-lab/providers/Microsoft.Web/connections/azuresentinel-pb-incident-enrich-notify",
+                        "connectionName": "azuresentinel-pb-incident-enrich-notify",
+                        "connectionProperties": {
+                            "authentication": {
+                                "type": "ManagedServiceIdentity"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "endpointsConfiguration": {
+            "workflow": {
+                "outgoingIpAddresses": [
+                    {
+                        "address": "20.204.202.72"
+                    },
+                    {
+                        "address": "20.204.212.8"
+                    },
+                    {
+                        "address": "4.186.8.62"
+                    },
+                    {
+                        "address": "4.186.8.18"
+                    },
+                    {
+                        "address": "20.235.200.242"
+                    },
+                    {
+                        "address": "20.235.200.237"
+                    },
+                    {
+                        "address": "20.235.200.79"
+                    },
+                    {
+                        "address": "20.235.200.44"
+                    },
+                    {
+                        "address": "20.235.200.70"
+                    },
+                    {
+                        "address": "20.235.200.32"
+                    },
+                    {
+                        "address": "4.188.187.109"
+                    },
+                    {
+                        "address": "4.188.187.86"
+                    },
+                    {
+                        "address": "4.188.187.140"
+                    },
+                    {
+                        "address": "4.188.185.15"
+                    },
+                    {
+                        "address": "4.188.187.145"
+                    },
+                    {
+                        "address": "4.188.187.107"
+                    },
+                    {
+                        "address": "4.188.187.184"
+                    },
+                    {
+                        "address": "4.188.187.64"
+                    }
+                ],
+                "accessEndpointIpAddresses": [
+                    {
+                        "address": "4.186.8.164"
+                    },
+                    {
+                        "address": "20.235.200.244"
+                    },
+                    {
+                        "address": "20.235.200.100"
+                    },
+                    {
+                        "address": "20.235.200.92"
+                    },
+                    {
+                        "address": "4.188.187.112"
+                    },
+                    {
+                        "address": "4.188.187.170"
+                    },
+                    {
+                        "address": "4.188.187.173"
+                    },
+                    {
+                        "address": "4.188.188.52"
+                    }
+                ]
+            },
+            "connector": {
+                "outgoingIpAddresses": [
+                    {
+                        "address": "52.172.212.129"
+                    },
+                    {
+                        "address": "52.172.211.12"
+                    },
+                    {
+                        "address": "20.43.123.0/27"
+                    },
+                    {
+                        "address": "104.211.81.192/28"
+                    },
+                    {
+                        "address": "20.192.168.64/27"
+                    },
+                    {
+                        "address": "20.192.168.96/28"
+                    },
+                    {
+                        "address": "20.204.204.5"
+                    },
+                    {
+                        "address": "20.204.203.193"
+                    }
+                ]
+            }
+        }
+    },
+    "id": "/subscriptions/REDACTED-SUBSCRIPTION-ID/resourceGroups/rg-sentinel-lab/providers/Microsoft.Logic/workflows/pb-incident-enrich-notify",
+    "name": "pb-incident-enrich-notify",
+    "type": "Microsoft.Logic/workflows",
+    "location": "centralindia",
+    "identity": {
+        "type": "SystemAssigned",
+        "principalId": "REDACTED-PRINCIPAL-ID",
+        "tenantId": "REDACTED-TENANT-ID"
+    }
+}

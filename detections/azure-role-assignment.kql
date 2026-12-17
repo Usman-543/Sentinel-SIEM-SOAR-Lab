@@ -1,0 +1,13 @@
+// RULE: LAB - Azure role assignment created
+// Severity: Medium | MITRE ATT&CK: Persistence (+1 tactic: TODO), T1098 / T1098.003 (Additional Cloud Roles)
+// Detects: any successful Azure role assignment write in the subscription
+// Rule saved once: 21 Nov 20:58:14 UTC (matches its Last modified)
+// Schedule / lookback: TODO confirm in the wizard. Alert timing fits every 5 min with a 30 min lookback (about 6 alerts per event).
+// Threshold / event grouping / suppression / incident grouping: TODO verify in Edit > Set rule logic
+// Long lookback rationale: AzureActivity reaches the workspace 5-10 min late on average (max 18.5 min in this lab).
+// Known limitation: the output does not include the assigned role or the target principal.
+
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, SubscriptionId, _ResourceId

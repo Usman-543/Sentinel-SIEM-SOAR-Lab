@@ -1,0 +1,7 @@
+// VM start / deallocate events (compare with ingestion delay spikes)
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue has_any ("virtualMachines/start/action", "virtualMachines/deallocate/action")
+| where ActivityStatusValue == "Success"
+| project TimeGenerated, OperationNameValue
+| order by TimeGenerated asc

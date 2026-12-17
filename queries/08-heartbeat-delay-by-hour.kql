@@ -1,0 +1,8 @@
+// Hours where Heartbeat took more than 2 minutes to reach the workspace.
+// Compare against queries/06 (VM start times): spikes follow VM starts.
+Heartbeat
+| where TimeGenerated > ago(30d)
+| extend IngestDelayMin = datetime_diff('second', ingestion_time(), TimeGenerated) / 60.0
+| summarize MaxDelayMin = round(max(IngestDelayMin), 1) by Hour = bin(TimeGenerated, 1h)
+| where MaxDelayMin > 2
+| order by Hour asc

@@ -1,0 +1,9 @@
+// Detection delay per incident (first activity -> incident created).
+// Use the FIRST incident per real event; duplicates inflate the number.
+SecurityIncident
+| where TimeGenerated > ago(45d)
+| where Title startswith "LAB -"
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| project IncidentNumber, Title, Severity, Status, Classification, FirstActivityTime, CreatedTime,
+          MinutesToIncident = datetime_diff('second', CreatedTime, FirstActivityTime) / 60.0
+| order by IncidentNumber asc

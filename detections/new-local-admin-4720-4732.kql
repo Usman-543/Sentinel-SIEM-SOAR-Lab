@@ -1,0 +1,21 @@
+// RULE: LAB - New local account added to Administrators (4720/4732)
+// Severity: High | MITRE: Persistence + Privilege Escalation | T1136.001 (+1 more: TODO read from the rule)
+// Schedule: every 5 min, lookback 10 min | Threshold: > 0 results | Event grouping: alert per event
+// Suppression: off | Incident grouping: DISABLED (before the fix)
+// Entity mapping (before the fix): Account <- Actor, Host <- Computer.
+//   The new account is resolved into AddedUser but never mapped (see README).
+// Design notes:
+//  - Matches the Administrators group by SID S-1-5-32-544, not by name.
+//  - 4732 carries only the member SID, so it is joined to the 4720 creation event.
+//  - AddedUser falls back to the SID if the creation event is older than 1 day.
+// Entity mapping: Account <- Actor; Account <- AddedUser + AddedSid; Host <- Computer
+// Incident grouping: enabled, all entities match, 5 h window (fixed <date>; retest: one account produced one incident)
+let created = SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4720
+| project NewUser = TargetUserName, MemberSid = TargetSid;
+SecurityEvent
+| where EventID == 4732 and TargetSid == "S-1-5-32-544"
+| join kind=leftouter created on MemberSid
+| extend AddedUser = coalesce(NewUser, MemberSid)
+| project TimeGenerated, Actor = SubjectUserName, AddedUser, Group = TargetUserName, Computer

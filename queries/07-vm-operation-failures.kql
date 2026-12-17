@@ -1,0 +1,13 @@
+// Root cause of a failed VM start: read ErrorCode / ErrorMessage / ErrorDetails.
+// Lab result (11 Dec 2026): ResourceOperationFailure wrapping AllocationFailed
+// ("insufficient capacity for the requested VM size in this region").
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue has_any ("virtualMachines/start/action", "virtualMachines/deallocate/action")
+| where ActivityStatusValue == "Failure"
+| extend Msg = parse_json(tostring(parse_json(Properties).statusMessage))
+| project TimeGenerated, OperationNameValue,
+          ErrorCode = tostring(Msg.error.code),
+          ErrorMessage = tostring(Msg.error.message),
+          ErrorDetails = tostring(Msg.error.details)
+| order by TimeGenerated asc
