@@ -6,16 +6,9 @@ A small detection-and-response lab built for SOC analyst practice: Windows and A
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    VM["vm-win-lab<br/>Windows Server 2022"] -->|"Azure Monitor Agent<br/>DCR: dcr-win-security"| LA["law-sentinel-lab<br/>Log Analytics workspace"]
-    SUB["Azure subscription activity"] -->|"diagnostic setting"| LA
-    LA -->|"3 scheduled analytics rules"| INC["Sentinel incidents"]
-    INC -->|"automation rule<br/>auto-triage-comment"| PB["Logic App<br/>pb-incident-enrich-notify"]
-    PB -->|"comment"| INC
-```
+![Microsoft Sentinel SIEM + SOAR Lab architecture](architecture/Sentinel-SIEM-SOAR-architecture.svg)
 
-Full diagram: [SVG](architecture/Sentinel-SIEM-SOAR-architecture.svg) | [Mermaid source](architecture/Sentinel-SIEM-SOAR-architecture.mmd)
+Open the diagram at full size: [SVG](architecture/Sentinel-SIEM-SOAR-architecture.svg) | [Mermaid source](architecture/Sentinel-SIEM-SOAR-architecture.mmd). The simplified inline Mermaid flow was replaced by this full diagram.
 
 ## Environment
 
