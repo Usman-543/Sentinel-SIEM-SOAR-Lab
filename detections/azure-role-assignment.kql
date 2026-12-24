@@ -1,10 +1,11 @@
 // RULE: LAB - Azure role assignment created
-// Severity: Medium | MITRE ATT&CK: Persistence (+1 tactic: TODO), T1098 / T1098.003 (Additional Cloud Roles)
+// Severity: Medium | MITRE ATT&CK: Persistence, Privilege Escalation | T1098 / T1098.003 (Additional Cloud Roles)
 // Detects: any successful Azure role assignment write in the subscription
 // Rule saved once: 21 Nov 20:58:14 UTC (matches its Last modified)
-// Schedule / lookback: TODO confirm in the wizard. Alert timing fits every 5 min with a 30 min lookback (about 6 alerts per event).
-// Threshold / event grouping / suppression / incident grouping: TODO verify in Edit > Set rule logic
+// Schedule: every 5 min (inferred from alert timing); 30-minute lookback and one alert per event per incident triage comments
+// Observed alerts: #7 one real event produced 3 alerts; #8 three real events produced 18 alerts and merged into one incident
 // Long lookback rationale: AzureActivity reaches the workspace 5-10 min late on average (max 18.5 min in this lab).
+// Triage result: both incidents closed Benign Positive. All four write events were made by the lab owner's account.
 // Known limitation: the output does not include the assigned role or the target principal.
 
 AzureActivity
