@@ -1,5 +1,7 @@
 # Architecture
 
+Full diagram: [SVG](Sentinel-SIEM-SOAR-architecture.svg) | [Mermaid source](Sentinel-SIEM-SOAR-architecture.mmd)
+
 Data flow (the main README has the same flow as a Mermaid diagram):
 
 ```

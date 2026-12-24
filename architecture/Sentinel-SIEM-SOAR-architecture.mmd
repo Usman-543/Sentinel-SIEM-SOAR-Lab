@@ -1,0 +1,85 @@
+---
+title: Microsoft Sentinel SIEM + SOAR Lab
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    lineColor: "#53667b"
+    primaryTextColor: "#162b43"
+    clusterBkg: "#f9fbfd"
+    clusterBorder: "#7a98b1"
+  flowchart:
+    curve: linear
+    htmlLabels: true
+    nodeSpacing: 38
+    rankSpacing: 65
+---
+flowchart LR
+    subgraph SUB["AZURE SUBSCRIPTION"]
+        direction LR
+        ACT["Subscription Activity Log<br/>Azure control plane"]:::collect
+        DIAG["Subscription diagnostic setting<br/>Subscription scope — outside resource group"]:::collect
+        ACT -->|"Activity log"| DIAG
+
+        subgraph RG["RESOURCE GROUP: rg-sentinel-lab"]
+            direction LR
+            VM["vm-win-lab<br/>Windows Server 2022 VM<br/>Azure Monitor Agent"]:::collect
+            DCR["dcr-win-security<br/>Data Collection Rule — Windows Security Events"]:::collect
+
+            subgraph WS["MICROSOFT SENTINEL / LOG ANALYTICS WORKSPACE: law-sentinel-lab"]
+                direction LR
+                SE[("SecurityEvent")]:::workspace
+                HB[("Heartbeat")]:::workspace
+                AZ[("AzureActivity")]:::workspace
+                subgraph RULES["Scheduled analytics rules"]
+                    direction TB
+                    R1["Password spraying (4625)<br/>Medium · T1110.003"]:::detect
+                    R2["New local admin added (4720/4732)<br/>High · T1136.001 + T1098"]:::detect
+                    R3["Azure role assignment created<br/>Medium · T1098 / T1098.003"]:::detect
+                end
+                INC["Sentinel incidents"]:::detect
+
+                SE -->|"KQL query"| R1
+                SE -->|"KQL query"| R2
+                AZ -->|"KQL query"| R3
+                R1 -->|"Alert"| INC
+                R2 -->|"Alert"| INC
+                R3 -->|"Alert"| INC
+            end
+
+            AUTO["Automation rule<br/>auto-triage-comment"]:::automate
+            subgraph PB["Logic App playbook: pb-incident-enrich-notify"]
+                direction TB
+                LA["Consumption<br/>System-assigned managed identity"]:::automate
+                ADD["Azure Sentinel connector<br/>Add comment (V3)<br/>Host · Actor account · Added account · SID<br/>(where available)"]:::automate
+                LA -->|"Run action"| ADD
+            end
+
+            VM -->|"Security events"| DCR
+            DCR -->|"Security events"| SE
+            VM -.->|"AMA heartbeat"| HB
+            INC -->|"Incident created"| AUTO
+            AUTO -->|"Run playbook"| LA
+            ADD -->|"Add comment to same incident"| INC
+        end
+        DIAG -->|"AzureActivity"| AZ
+    end
+
+    subgraph GUARD["LAB GUARDRAILS — ANNOTATIONS"]
+        direction LR
+        BUD["Budget alert"]:::guard
+        SHUT["VM auto-shutdown: 23:00 PKT"]:::guard
+        NSG["NSG RDP rule: admin IP only"]:::guard
+    end
+
+    classDef collect fill:#eff9fc,stroke:#087d90,color:#162b43,stroke-width:2px
+    classDef workspace fill:#f8f5ff,stroke:#7153ad,color:#162b43,stroke-width:2px
+    classDef detect fill:#fff5f6,stroke:#b34450,color:#162b43,stroke-width:2px
+    classDef automate fill:#fff7e9,stroke:#b66b20,color:#162b43,stroke-width:2px
+    classDef guard fill:#f4f7fb,stroke:#b6c6d6,color:#53667b
+    style SUB fill:#f4f8fc,stroke:#668da8,stroke-width:2px
+    style RG fill:#fbfcff,stroke:#7a98b1,stroke-width:2px
+    style WS fill:#f8f5ff,stroke:#8a70ba,stroke-width:2px
+    style RULES fill:#fff8f8,stroke:#d7969b
+    style PB fill:#fff9ef,stroke:#b66b20,stroke-width:2px
+    style GUARD fill:#ffffff,stroke:#d4dfe9

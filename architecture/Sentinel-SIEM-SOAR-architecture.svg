@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" role="img" aria-labelledby="title desc"><title id="title">Microsoft Sentinel SIEM + SOAR Lab</title><desc id="desc">Azure Windows and subscription logs flow to Log Analytics and Microsoft Sentinel analytics rules, generating incidents which trigger an automation rule and Logic App to add a triage comment to the same incident.</desc>
+<defs>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087d90"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7153ad"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b34450"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b66b20"/></marker>
+</defs>
+<rect x="0" y="0" width="2560" height="1440" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="40" y="33" width="12" height="66" rx="5" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="70" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="53" font-weight="700" text-anchor="start" fill="#162b43">Microsoft Sentinel SIEM + SOAR Lab</text>
+<text x="72" y="112" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start" fill="#53667b">Architecture &amp; data flow  /  Windows security telemetry · Azure control plane · Automated incident triage</text>
+<text x="2510" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#087d90" letter-spacing="2">PORTFOLIO LAB</text>
+<text x="2510" y="99" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#162b43">SIEM  +  SOAR</text>
+<rect x="40" y="145" width="2480" height="1070" rx="20" fill="#f4f8fc" stroke="#668da8" stroke-width="3"/>
+<rect x="64" y="161" width="302" height="41" rx="9" fill="#e2edf7" stroke="none" stroke-width="1"/>
+<text x="81" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#285d7e" letter-spacing="0.8">AZURE SUBSCRIPTION</text>
+<text x="2455" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#59728a" letter-spacing="1">SUBSCRIPTION SCOPE</text>
+<rect x="96" y="220" width="250" height="119" rx="14" fill="#f3fcfe" stroke="#087d90" stroke-width="2.6"/>
+<rect x="96" y="220" width="7" height="119" rx="3" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="114" y="249" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#087d90" letter-spacing="1">DATA SOURCE</text>
+<text x="114" y="285" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#162b43">Subscription Activity Log</text>
+<text x="114" y="316" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Azure control plane</text>
+<rect x="440" y="220" width="310" height="119" rx="14" fill="#f3fcfe" stroke="#087d90" stroke-width="2.6"/>
+<rect x="440" y="220" width="7" height="119" rx="3" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="458" y="249" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#087d90" letter-spacing="1">LOG EXPORT</text>
+<text x="458" y="285" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#162b43">Subscription diagnostic</text>
+<text x="458" y="316" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">setting · subscription scope</text>
+<polyline points="346,279 440,279" fill="none" stroke="#087d90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="332.1" y="253" width="121.8" height="22" rx="4" fill="#f4f8fc" stroke="none" stroke-width="1"/>
+<text x="393" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#087d90">Activity log</text>
+<rect x="62" y="373" width="2436" height="820" rx="18" fill="#fbfcff" stroke="#7a98b1" stroke-width="2.7"/>
+<rect x="83" y="389" width="394" height="38" rx="8" fill="#e7eff7" stroke="none" stroke-width="1"/>
+<text x="99" y="415" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#285d7e">RESOURCE GROUP  /  rg-sentinel-lab</text>
+<text x="90" y="477" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#087d90" letter-spacing="0.7">01  /  DATA COLLECTION</text>
+<text x="1765" y="477" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#b66b20" letter-spacing="0.7">03  /  AUTOMATED TRIAGE</text>
+<rect x="735" y="436" width="1000" height="716" rx="17" fill="#f8f5ff" stroke="#8a70ba" stroke-width="3"/>
+<rect x="755" y="450" width="956" height="55" rx="9" fill="#ece5fb" stroke="none" stroke-width="1"/>
+<text x="774" y="485" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#7153ad">02  /  Microsoft Sentinel  ·  law-sentinel-lab</text>
+<text x="1700" y="485" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#7153ad" letter-spacing="0.8">LOG ANALYTICS WORKSPACE</text>
+<text x="768" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#7153ad" letter-spacing="1">LOG TABLES</text>
+<text x="1082" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="1">DETECTION ANALYTICS</text>
+<text x="1490" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="1">INCIDENTS</text>
+<rect x="767" y="565" width="235" height="103" rx="14" fill="#ffffff" stroke="#7153ad" stroke-width="2.6"/>
+<rect x="767" y="565" width="7" height="103" rx="3" fill="#7153ad" stroke="none" stroke-width="1"/>
+<text x="785" y="594" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#7153ad" letter-spacing="1">LOG TABLE</text>
+<text x="785" y="630" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#162b43">AzureActivity</text>
+<rect x="767" y="737" width="235" height="115" rx="14" fill="#ffffff" stroke="#7153ad" stroke-width="2.6"/>
+<rect x="767" y="737" width="7" height="115" rx="3" fill="#7153ad" stroke="none" stroke-width="1"/>
+<text x="785" y="766" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#7153ad" letter-spacing="1">LOG TABLE</text>
+<text x="785" y="802" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#162b43">SecurityEvent</text>
+<text x="785" y="833" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Windows security log</text>
+<rect x="767" y="940" width="235" height="103" rx="14" fill="#ffffff" stroke="#7153ad" stroke-width="2.6"/>
+<rect x="767" y="940" width="7" height="103" rx="3" fill="#7153ad" stroke="none" stroke-width="1"/>
+<text x="785" y="969" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#7153ad" letter-spacing="1">LOG TABLE</text>
+<text x="785" y="1005" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#162b43">Heartbeat</text>
+<rect x="94" y="710" width="246" height="143" rx="14" fill="#eff9fc" stroke="#087d90" stroke-width="2.6"/>
+<rect x="94" y="710" width="7" height="143" rx="3" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="112" y="739" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#087d90" letter-spacing="1">VIRTUAL MACHINE</text>
+<text x="112" y="775" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#162b43">vm-win-lab</text>
+<text x="112" y="806" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Windows Server 2022</text>
+<text x="112" y="833" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Azure Monitor Agent</text>
+<rect x="431" y="710" width="237" height="143" rx="14" fill="#eff9fc" stroke="#087d90" stroke-width="2.6"/>
+<rect x="431" y="710" width="7" height="143" rx="3" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="449" y="739" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#087d90" letter-spacing="1">DATA COLLECTION RULE</text>
+<text x="449" y="775" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#162b43">dcr-win-security</text>
+<text x="449" y="806" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Windows Security</text>
+<text x="449" y="833" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Events</text>
+<rect x="1082" y="556" width="305" height="135" rx="14" fill="#fff8f8" stroke="#b34450" stroke-width="2.6"/>
+<rect x="1082" y="556" width="7" height="135" rx="3" fill="#b34450" stroke="none" stroke-width="1"/>
+<rect x="1281" y="568" width="93" height="28" rx="14" fill="#fcebdc" stroke="none" stroke-width="1"/>
+<text x="1327.5" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#9e5b1b">Medium</text>
+<text x="1100" y="586" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="0.8">SCHEDULED RULE</text>
+<text x="1100" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#162b43">Azure role assignment</text>
+<text x="1100" y="648" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">created</text>
+<text x="1100" y="676" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#b34450">T1098 / T1098.003</text>
+<rect x="1082" y="713" width="305" height="126" rx="14" fill="#fff8f8" stroke="#b34450" stroke-width="2.6"/>
+<rect x="1082" y="713" width="7" height="126" rx="3" fill="#b34450" stroke="none" stroke-width="1"/>
+<rect x="1281" y="725" width="93" height="28" rx="14" fill="#fcebdc" stroke="none" stroke-width="1"/>
+<text x="1327.5" y="745" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#9e5b1b">Medium</text>
+<text x="1100" y="743" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="0.8">SCHEDULED RULE</text>
+<text x="1100" y="777" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#162b43">Password spraying</text>
+<text x="1100" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">Event ID 4625</text>
+<text x="1100" y="824" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#b34450">T1110.003</text>
+<rect x="1082" y="873" width="305" height="143" rx="14" fill="#fff8f8" stroke="#b34450" stroke-width="2.6"/>
+<rect x="1082" y="873" width="7" height="143" rx="3" fill="#b34450" stroke="none" stroke-width="1"/>
+<rect x="1302" y="885" width="72" height="28" rx="14" fill="#fbe4e5" stroke="none" stroke-width="1"/>
+<text x="1338.0" y="905" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#9d3540">High</text>
+<text x="1100" y="903" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="0.8">SCHEDULED RULE</text>
+<text x="1100" y="937" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#162b43">New local admin added</text>
+<text x="1100" y="965" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">Event IDs 4720 / 4732</text>
+<text x="1100" y="1001" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#b34450">T1136.001 + T1098</text>
+<rect x="1490" y="739" width="220" height="126" rx="14" fill="#fff5f6" stroke="#b34450" stroke-width="2.6"/>
+<rect x="1490" y="739" width="7" height="126" rx="3" fill="#b34450" stroke="none" stroke-width="1"/>
+<text x="1508" y="768" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#b34450" letter-spacing="1">DETECTION OUTPUT</text>
+<text x="1508" y="804" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#162b43">Sentinel incidents</text>
+<text x="1508" y="835" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Correlated alerts</text>
+<rect x="1771" y="725" width="245" height="140" rx="14" fill="#fff7e9" stroke="#b66b20" stroke-width="2.6"/>
+<rect x="1771" y="725" width="7" height="140" rx="3" fill="#b66b20" stroke="none" stroke-width="1"/>
+<text x="1789" y="754" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#b66b20" letter-spacing="1">AUTOMATION RULE</text>
+<text x="1789" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#162b43">auto-triage-comment</text>
+<text x="1789" y="821" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">On incident creation</text>
+<rect x="2092" y="586" width="375" height="411" rx="16" fill="#fff9ef" stroke="#b66b20" stroke-width="2.8"/>
+<rect x="2110" y="604" width="339" height="37" rx="8" fill="#faead0" stroke="none" stroke-width="1"/>
+<text x="2124" y="629" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#b66b20" letter-spacing="0.8">LOGIC APP PLAYBOOK</text>
+<text x="2112" y="675" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#162b43">pb-incident-enrich-notify</text>
+<text x="2112" y="708" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">Consumption</text>
+<text x="2112" y="737" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">System-assigned managed identity</text>
+<rect x="2111" y="796" width="337" height="179" rx="13" fill="#ffffff" stroke="#d7a46f" stroke-width="2"/>
+<text x="2127" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#b66b20" letter-spacing="0.5">AZURE SENTINEL CONNECTOR</text>
+<text x="2127" y="857" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#162b43">Add comment (V3)</text>
+<line x1="2127" y1="871" x2="2432" y2="871" stroke="#ebd9be" stroke-width="1.8" stroke-linecap="round"/>
+<text x="2127" y="899" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#b66b20">Triage comment fields (if available)</text>
+<text x="2127" y="926" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">Host · Actor account</text>
+<text x="2127" y="951" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#53667b">Added account · SID</text>
+<polyline points="594,339 594,351 704,351 704,616 767,616" fill="none" stroke="#087d90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="554.595" y="534" width="146.81" height="24" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="628" y="550" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#087d90">AzureActivity</text>
+<polyline points="340,781 431,781" fill="none" stroke="#087d90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="342.4" y="735" width="85.2" height="40" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="385" y="749" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#087d90">Security</text>
+<text x="385" y="767" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#087d90">events</text>
+<polyline points="668,781 767,781" fill="none" stroke="#087d90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="673.4" y="735" width="85.2" height="40" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="716" y="749" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#087d90">Security</text>
+<text x="716" y="767" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#087d90">events</text>
+<polyline points="217,853 217,991 767,991" fill="none" stroke="#087d90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)" stroke-dasharray="9 7"/>
+<rect x="398.63" y="962" width="154.74" height="25" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="476" y="979" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#087d90">AMA heartbeat</text>
+<polyline points="1002,616 1082,616" fill="none" stroke="#7153ad" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<rect x="1022.275" y="589" width="39.45" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1042" y="603" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#7153ad">KQL</text>
+<polyline points="1002,779 1082,779" fill="none" stroke="#7153ad" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<rect x="1022.275" y="752" width="39.45" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1042" y="766" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#7153ad">KQL</text>
+<polyline points="1002,821 1041,821 1041,945 1082,945" fill="none" stroke="#7153ad" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<rect x="1021.275" y="844" width="39.45" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1041" y="858" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#7153ad">KQL</text>
+<polyline points="1387,623 1437,623 1437,766 1490,766" fill="none" stroke="#b34450" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="1408.125" y="594" width="57.75" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1437" y="608" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b34450">Alert</text>
+<polyline points="1387,777 1462,777 1462,802 1490,802" fill="none" stroke="#b34450" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="1396.125" y="752" width="57.75" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1425" y="766" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b34450">Alert</text>
+<polyline points="1387,943 1437,943 1437,838 1490,838" fill="none" stroke="#b34450" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="1408.125" y="917" width="57.75" height="22" rx="4" fill="#f8f5ff" stroke="none" stroke-width="1"/>
+<text x="1437" y="931" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b34450">Alert</text>
+<polyline points="1710,802 1771,802" fill="none" stroke="#b66b20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<rect x="1704.11" y="774" width="71.78" height="21" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="1740" y="787" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#b66b20">Created</text>
+<polyline points="2016,795 2060,795 2060,681 2092,681" fill="none" stroke="#b66b20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<rect x="2015.84" y="635" width="80.32" height="38" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="2056" y="648" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#b66b20">Run</text>
+<text x="2056" y="665" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#b66b20">playbook</text>
+<polyline points="2280,748 2280,796" fill="none" stroke="#b66b20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<rect x="2303.25" y="765" width="103.5" height="22" rx="4" fill="#fff9ef" stroke="none" stroke-width="1"/>
+<text x="2355" y="779" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b66b20">Run action</text>
+<polyline points="2280,975 2280,1095 1600,1095 1600,865" fill="none" stroke="#b66b20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<rect x="1694.585" y="1063" width="440.83" height="26" rx="4" fill="#fbfcff" stroke="none" stroke-width="1"/>
+<text x="1915" y="1081" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#b66b20">Add comment back to the same incident</text>
+<text x="92" y="1177" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#53667b">Dashed path: agent heartbeat (separate from Windows Security Events collection).</text>
+<text x="43" y="1257" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#53667b" letter-spacing="1.3">LAB GUARDRAILS</text>
+<rect x="43" y="1276" width="309" height="94" rx="11" fill="#f4f7fb" stroke="#d4dfe9" stroke-width="1.8"/>
+<text x="60" y="1312" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#162b43">Budget alert</text>
+<text x="60" y="1342" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#53667b">Azure cost awareness</text>
+<rect x="368" y="1276" width="330" height="94" rx="11" fill="#f4f7fb" stroke="#d4dfe9" stroke-width="1.8"/>
+<text x="385" y="1312" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#162b43">VM auto-shutdown</text>
+<text x="385" y="1342" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#53667b">23:00 PKT</text>
+<rect x="714" y="1276" width="391" height="94" rx="11" fill="#f4f7fb" stroke="#d4dfe9" stroke-width="1.8"/>
+<text x="731" y="1312" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#162b43">NSG RDP rule</text>
+<text x="731" y="1342" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#53667b">Admin IP only</text>
+<text x="1150" y="1257" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#53667b" letter-spacing="1.3">LEGEND</text>
+<rect x="1150" y="1286" width="20" height="20" rx="4" fill="#087d90" stroke="none" stroke-width="1"/>
+<text x="1180" y="1302" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#53667b">Data source / collection</text>
+<rect x="1580" y="1286" width="20" height="20" rx="4" fill="#7153ad" stroke="none" stroke-width="1"/>
+<text x="1610" y="1302" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#53667b">Workspace / tables</text>
+<rect x="1980" y="1286" width="20" height="20" rx="4" fill="#b34450" stroke="none" stroke-width="1"/>
+<text x="2010" y="1302" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#53667b">Rules / incidents</text>
+<rect x="1150" y="1334" width="20" height="20" rx="4" fill="#b66b20" stroke="none" stroke-width="1"/>
+<text x="1180" y="1350" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#53667b">Automation / SOAR</text>
+<text x="2510" y="1410" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="end" fill="#728398">Architecture diagram · Lab resource names only</text>
+</svg>

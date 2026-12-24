@@ -15,6 +15,8 @@ flowchart LR
     PB -->|"comment"| INC
 ```
 
+Full diagram: [SVG](architecture/Sentinel-SIEM-SOAR-architecture.svg) | [Mermaid source](architecture/Sentinel-SIEM-SOAR-architecture.mmd)
+
 ## Environment
 
 | Item | Value |
