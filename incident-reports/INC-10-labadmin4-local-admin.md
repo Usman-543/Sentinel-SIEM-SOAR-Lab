@@ -57,17 +57,13 @@ The alert entities showed only azureuser and vm-win-lab, so neither the incident
 2. Assign an owner and a target time for new incidents. This incident stayed New and Unassigned for 30 days.
 3. Track accounts by SID or RID, not by name. The name labadmin4 was used by two different accounts on 23 Nov.
 
-## Evidence
+## Retained evidence
 
-| What | File |
+| Evidence | File |
 |---|---|
-| Incident overview before triage | `82-incident-10-overview.png` |
-| Incident activity log and playbook comment | `83-incident-10-activity-log.png` |
-| Account events by RID | `66-account-rid-timeline.png` |
-| Account events | `62-account-lifecycle-events.png` |
-| Incidents #9 to #15 | `67-incidents-9-15-status.png` |
-| No activity by any labadmin* account | `89-no-labadmin-logon-activity.png` |
-| Accounts before containment | `64-vm-accounts-before-cleanup.png` |
-| Containment events in the VM log | `91-containment-events-local-eventlog.png` |
-| Accounts after containment | `65-vm-accounts-after-cleanup.png` |
-| Final classification of all 20 incidents | `130-incident-classification-proof.png` |
+| Account lifecycle events on the local VM | [132](../screenshots/132-inc10-local-events.png) |
+| Containment events | [91](../screenshots/91-containment-events-local-eventlog.png) |
+| Accounts after containment | [65](../screenshots/65-vm-accounts-after-cleanup.png) |
+| Closure classification | [130](../screenshots/130-incident-classification-proof.png) |
+
+Earlier screenshots 62, 64, 66, 67, 82, 83 and 89 are unavailable in the retained archive; they are not presented as published evidence. See the [screenshot index](../screenshots/README.md) for provenance.
